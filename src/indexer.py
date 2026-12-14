@@ -48,10 +48,9 @@ def index_documents(force_reindex: bool = False) -> int:
     for record in records:
         chunks = splitter.split_text(record["text"])
         base_meta = record["metadata"]
-        stem = base_meta["source"].rsplit(".", 1)[0]
 
         for idx, chunk in enumerate(chunks):
-            chunk_id = f"{stem}::p{base_meta['page']}::c{idx}"
+            chunk_id = f"{base_meta['source']}::p{base_meta['page']}::c{idx}"
             meta = {
                 **base_meta,
                 "chunk_index": idx,

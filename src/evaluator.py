@@ -4,23 +4,35 @@ from collections.abc import Callable
 TEST_CASES = [
     {
         "question": "How do I protect my work laptop?",
-        "relevant_ids": {"it_security_policy::p1::c0"},
+        "relevant_ids": {"it_security_policy.txt::p1::c0"},
     },
     {
         "question": "How many annual leave days do I receive?",
-        "relevant_ids": {"employee_handbook::p1::c1"},
+        "relevant_ids": {
+            "employee_handbook.txt::p1::c1",
+            "employee_handbook.pdf::p1::c1",
+        },
     },
     {
         "question": "What is the parental leave policy?",
-        "relevant_ids": {"employee_handbook::p1::c2"},
+        "relevant_ids": {
+            "employee_handbook.txt::p1::c2",
+            "employee_handbook.pdf::p1::c2",
+        },
     },
     {
         "question": "How should overtime be approved?",
-        "relevant_ids": {"employee_handbook::p1::c6"},
+        "relevant_ids": {
+            "employee_handbook.txt::p1::c6",
+            "employee_handbook.pdf::p1::c5",
+        },
     },
     {
         "question": "How are travel expenses reimbursed?",
-        "relevant_ids": {"employee_handbook::p1::c12"},
+        "relevant_ids": {
+            "employee_handbook.txt::p1::c12",
+            "employee_handbook.pdf::p2::c1",
+        },
     },
 ]
 

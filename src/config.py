@@ -11,6 +11,7 @@ TOP_K = 3
 # Optional category mapping by filename (defaults to "general")
 DOCUMENT_CATEGORIES = {
     "employee_handbook.txt": "hr",
+    "employee_handbook.pdf": "hr",
     "it_security_policy.txt": "security",
     "benefits_guide.pdf": "benefits",
 }

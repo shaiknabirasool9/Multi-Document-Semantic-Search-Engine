@@ -48,7 +48,7 @@ The project implements document extraction, chunking, embedding generation, vect
 - Preserving document and page metadata through extraction, chunking, and retrieval.
 - Keeping the persistent index in sync when documents are re-indexed.
 - Handling native dependency compatibility in the local Windows/Python environment; PyArrow is constrained below version 24 in `requirements.txt`.
-- Image-only or scanned PDFs may not contain extractable text. OCR is not currently included; the local `scanned_policy.pdf` yields no text, so it is excluded from the public deployment.
+- Image-only or scanned PDFs may not contain extractable text. OCR is not currently included; the local `scanned_policy.pdf` yields no text, so it is excluded from the public deployment. A searchable handbook PDF is included instead.
 
 ## Outcomes / Results
 
@@ -68,6 +68,7 @@ The application can search multiple indexed files and display the matching chunk
 semantic_search_engine/
 ├── data/
 │   ├── employee_handbook.txt
+│   ├── employee_handbook.pdf
 │   ├── it_security_policy.txt
 ├── database/
 │   └── .gitkeep              # Local ChromaDB data is generated and not committed
@@ -115,25 +116,12 @@ The first indexing/search operation downloads the MiniLM model if it is not alre
 
 ## Deploy to Streamlit Community Cloud
 
-1. Create a GitHub repository and push the project files. Do not commit the local Chroma database, virtual environment, credentials, or confidential documents. The scanned PDF is excluded by `.gitignore`.
-2. In Streamlit Community Cloud, create an app from that repository.
-3. Select the intended branch and set the main file path to `app.py`.
-4. Deploy. The platform installs dependencies from the root `requirements.txt`.
-5. Use **Force Re-index Existing Files** to index the bundled example documents, or upload documents in the app.
+The app is deployed from the `main` branch of [the GitHub repository](https://github.com/shaiknabirasool9/Multi-Document-Semantic-Search-Engine) at [multi-document-semantic-search-engine.streamlit.app](https://multi-document-semantic-search-engine.streamlit.app/). Its entry point is `app.py`; dependencies come from the root `requirements.txt`. The bundled searchable PDF and TXT documents are indexed in the deployed app. Use **Force Re-index Existing Files** after a rebuild or restart if the local index has reset.
 
 **Storage note:** the local ChromaDB directory and uploaded files are stored on the app's local filesystem. Streamlit-hosted local storage may be reset when the app restarts or is rebuilt. For durable production data, use hosted persistent storage and re-index after deployments when needed.
 
 **Before publishing:** review every file under `data/` and remove anything private, licensed, or otherwise unsuitable for a public repository. The example app has no authentication; do not use it to host confidential documents publicly.
 
-## Publish to GitHub
+## GitHub Publishing Status
 
-This project is initialized locally on the `main` branch, but it has no commits or GitHub remote yet. After reviewing the bundled documents for sensitive content, create an empty GitHub repository and run:
-
-```powershell
-git add .
-git commit -m "Prepare semantic search app for deployment"
-git remote add origin https://github.com/<your-account>/<your-repository>.git
-git push -u origin main
-```
-
-Then connect that GitHub repository to Streamlit Community Cloud using the deployment steps above.
+The project is published on the `main` branch of the GitHub repository linked above. The local scanned PDF is intentionally excluded because it contains no extractable text; generated ChromaDB files and secrets are also excluded.
