@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Semantic search engine architecture</title>
+  <desc id="description">TXT and PDF documents are extracted, chunked, embedded with MiniLM, and stored in ChromaDB. Queries use semantic search and metadata filters, while labeled queries produce ranking metrics.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #0f172a; }
+      .section { font: 700 17px Arial, sans-serif; fill: #0f172a; }
+      .body { font: 14px Arial, sans-serif; fill: #334155; }
+      .small { font: 13px Arial, sans-serif; fill: #475569; }
+      .box { stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">Multi-Document Semantic Search Engine</text>
+
+  <rect x="55" y="105" width="190" height="118" fill="#e0f2fe" class="box"/>
+  <text x="150" y="143" text-anchor="middle" class="section">TXT / PDF Files</text>
+  <text x="150" y="171" text-anchor="middle" class="body">Bundled documents</text>
+  <text x="150" y="194" text-anchor="middle" class="body">and user uploads</text>
+
+  <rect x="300" y="105" width="210" height="118" fill="#dbeafe" class="box"/>
+  <text x="405" y="143" text-anchor="middle" class="section">Loaders</text>
+  <text x="405" y="171" text-anchor="middle" class="body">UTF-8 TXT + pypdf</text>
+  <text x="405" y="194" text-anchor="middle" class="body">Extract text + metadata</text>
+
+  <rect x="565" y="105" width="205" height="118" fill="#ede9fe" class="box"/>
+  <text x="667" y="143" text-anchor="middle" class="section">Chunking</text>
+  <text x="667" y="171" text-anchor="middle" class="body">Recursive splitter</text>
+  <text x="667" y="194" text-anchor="middle" class="body">Overlapping text chunks</text>
+
+  <rect x="825" y="105" width="170" height="118" fill="#fae8ff" class="box"/>
+  <text x="910" y="143" text-anchor="middle" class="section">Embeddings</text>
+  <text x="910" y="171" text-anchor="middle" class="body">MiniLM</text>
+  <text x="910" y="194" text-anchor="middle" class="body">Normalized vectors</text>
+
+  <rect x="1035" y="105" width="135" height="118" fill="#dcfce7" class="box"/>
+  <text x="1102" y="143" text-anchor="middle" class="section">ChromaDB</text>
+  <text x="1102" y="171" text-anchor="middle" class="body">Persistent</text>
+  <text x="1102" y="194" text-anchor="middle" class="body">vector index</text>
+
+  <path d="M245 164 H290" class="arrow"/>
+  <path d="M510 164 H555" class="arrow"/>
+  <path d="M770 164 H815" class="arrow"/>
+  <path d="M995 164 H1025" class="arrow"/>
+
+  <rect x="55" y="330" width="220" height="125" fill="#fef3c7" class="box"/>
+  <text x="165" y="369" text-anchor="middle" class="section">User Question</text>
+  <text x="165" y="398" text-anchor="middle" class="body">Streamlit search form</text>
+  <text x="165" y="422" text-anchor="middle" class="body">Top-K + metadata filters</text>
+
+  <rect x="345" y="330" width="230" height="125" fill="#fae8ff" class="box"/>
+  <text x="460" y="369" text-anchor="middle" class="section">Query Embedding</text>
+  <text x="460" y="398" text-anchor="middle" class="body">Same MiniLM model</text>
+  <text x="460" y="422" text-anchor="middle" class="body">as indexed documents</text>
+
+  <rect x="650" y="330" width="245" height="125" fill="#dcfce7" class="box"/>
+  <text x="772" y="369" text-anchor="middle" class="section">Similarity Search</text>
+  <text x="772" y="398" text-anchor="middle" class="body">ChromaDB cosine distance</text>
+  <text x="772" y="422" text-anchor="middle" class="body">Source / type / category</text>
+
+  <rect x="970" y="330" width="200" height="125" fill="#e0f2fe" class="box"/>
+  <text x="1070" y="369" text-anchor="middle" class="section">Search Results</text>
+  <text x="1070" y="398" text-anchor="middle" class="body">Ranked text chunks</text>
+  <text x="1070" y="422" text-anchor="middle" class="body">Source + page metadata</text>
+
+  <path d="M275 392 H335" class="arrow"/>
+  <path d="M575 392 H640" class="arrow"/>
+  <path d="M895 392 H960" class="arrow"/>
+  <path d="M1102 223 V295 H772 V320" class="arrow"/>
+
+  <rect x="260" y="555" width="300" height="125" fill="#f1f5f9" class="box"/>
+  <text x="410" y="593" text-anchor="middle" class="section">Keyword Baseline</text>
+  <text x="410" y="622" text-anchor="middle" class="body">Token overlap ranking</text>
+  <text x="410" y="646" text-anchor="middle" class="body">Compared with semantic search</text>
+
+  <rect x="640" y="555" width="350" height="125" fill="#fee2e2" class="box"/>
+  <text x="815" y="593" text-anchor="middle" class="section">Labeled-Query Evaluation</text>
+  <text x="815" y="622" text-anchor="middle" class="body">Precision@K  |  Recall@K  |  MRR</text>
+  <text x="815" y="646" text-anchor="middle" class="body">Mean scores + per-query scores</text>
+
+  <path d="M165 455 V500 H410 V545" class="arrow"/>
+  <path d="M165 455 V515 H815 V545" class="arrow"/>
+  <path d="M1070 455 V515 H815 V545" class="arrow"/>
+
+  <text x="600" y="722" text-anchor="middle" class="small">Streamlit UI | Python ingestion, indexing, search, and evaluation modules</text>
+</svg>

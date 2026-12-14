@@ -1,0 +1,6 @@
+chromadb
+sentence-transformers
+langchain-text-splitters
+pypdf
+streamlit
+pyarrow<24

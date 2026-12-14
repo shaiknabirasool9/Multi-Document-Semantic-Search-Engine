@@ -1,0 +1,13 @@
+IT SECURITY POLICY
+
+Device Protection
+Use a strong password and full-disk encryption on all work laptops. Keep the operating system and applications updated, lock the device when unattended, and report loss or theft immediately.
+
+Passwords and Accounts
+Use the company password manager and enable multi-factor authentication for company accounts. Never reuse passwords or share credentials.
+
+Email and Phishing
+Verify unexpected requests for payments or sensitive information. Report suspicious emails to the IT security team and do not open unknown attachments or links.
+
+Data Handling
+Store company data only in approved systems. Do not copy confidential information to personal devices or public cloud storage.
