@@ -3,4 +3,6 @@ sentence-transformers
 langchain-text-splitters
 pypdf
 streamlit
+gradio
+spaces
 pyarrow<24

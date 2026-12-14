@@ -1,6 +1,17 @@
+---
+title: Multi-Document Semantic Search Engine
+emoji: 🔍
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+python_version: 3.12.12
+app_file: gradio_app.py
+short_description: Search TXT and PDF documents with MiniLM embeddings
+---
+
 # Multi-Document Semantic Search Engine
 
-A Streamlit application for indexing TXT and PDF documents, searching their content by meaning, and evaluating retrieval quality.
+A Streamlit and Gradio application for indexing TXT and PDF documents, searching their content by meaning, and evaluating retrieval quality.
 
 ## Project Name
 
@@ -13,7 +24,7 @@ Finding a useful passage across multiple long documents can be difficult when th
 ## Technologies Used
 
 - Python
-- Streamlit for the web interface
+- Streamlit and Gradio for web interfaces
 - Sentence Transformers with `sentence-transformers/all-MiniLM-L6-v2`
 - ChromaDB for persistent vector storage
 - LangChain text splitters for chunking
@@ -39,9 +50,18 @@ Finding a useful passage across multiple long documents can be difficult when th
 - Keyword-overlap search for comparison with semantic retrieval.
 - Labeled-query evaluation with Precision@K, Recall@K, and MRR.
 
+## Hugging Face Spaces
+
+The Hugging Face version uses `gradio_app.py`, a Gradio interface with
+ZeroGPU-compatible callbacks; `app.py` remains the Streamlit entry point. On a
+compatible Space, the first visit downloads the MiniLM model and indexes the
+bundled sample documents. Space storage is temporary, so uploaded files and the
+ChromaDB index can be lost when the Space restarts; bundled documents are
+indexed again automatically.
+
 ## Project Contribution
 
-The project implements document extraction, chunking, embedding generation, vector indexing, metadata-aware retrieval, a keyword-search baseline, and an interactive Streamlit interface. It also includes labeled evaluation queries and ranking metrics.
+The project implements document extraction, chunking, embedding generation, vector indexing, metadata-aware retrieval, a keyword-search baseline, and interactive Streamlit and Gradio interfaces. It also includes labeled evaluation queries and ranking metrics.
 
 ## Challenges Faced
 
@@ -82,6 +102,7 @@ semantic_search_engine/
 │   ├── loaders.py
 │   └── search_engine.py
 ├── app.py
+├── gradio_app.py
 ├── main.py
 ├── requirements.txt
 ├── .gitignore
